@@ -149,9 +149,9 @@
     <!-- 02 — GSWAM -->
     <article class="featured" id="gswam">
       <figure class="featured-figure">
-        <img src="assets/img/fig-gswam.jpg" width="1500" height="570" loading="lazy"
-             alt="GSWAM pipeline: multi-view images become a 3DGS scene representation, encoded by GSVAE into a 3D-anchored latent space where a spatial diffusion transformer jointly predicts the future scene and the robot action.">
-        <figcaption>GSWAM / joint scene–action generation in 3D Gaussian space</figcaption>
+        <img src="assets/img/fig-gswam.jpg" width="1500" height="574" loading="lazy"
+             alt="Comparison figure: a 2D world action model produces view-dependent tokens with weak spatial dynamics and cross-view inconsistency, while GSWAM builds a 3D Gaussian scene representation and geometry-aware latents to jointly predict scenes and actions.">
+        <figcaption>GSWAM / 2D world action models vs. geometry-aware 3D modelling</figcaption>
       </figure>
       <div class="featured-body">
         <div class="kicker"><span class="num">02</span><span class="rule"></span>3D world action model</div>
@@ -177,7 +177,12 @@
     </article>
 
     <!-- 03 — EventGS -->
-    <article class="featured featured--nofig" id="eventgs">
+    <article class="featured" id="eventgs">
+      <figure class="featured-figure">
+        <img src="assets/img/fig-eventgs.jpg" width="1500" height="718" loading="lazy"
+             alt="EventGS system diagram: an event stream is turned into images by diffusion and accumulation, tracked through camera pose estimation and keyframe management, then mapped by window optimisation with progressive diffusion-based refinement.">
+        <figcaption>EventGS / event stream → tracking → 3DGS mapping</figcaption>
+      </figure>
       <div class="featured-body">
         <div class="kicker"><span class="num">03</span><span class="rule"></span>Event-based 3DGS SLAM</div>
         <h3 class="featured-title">EventGS</h3>
@@ -265,8 +270,8 @@
 
       <article class="pub">
         <div class="pub-year">2026</div>
-        <img class="pub-thumb" src="assets/img/fig-gswam.jpg" width="1500" height="570"
-             loading="lazy" alt="GSWAM pipeline diagram">
+        <img class="pub-thumb" src="assets/img/fig-gswam.jpg" width="1500" height="574"
+             loading="lazy" alt="GSWAM comparison figure">
         <div class="pub-body">
           <h4 class="pub-title">GSWAM: A Unified Gaussian World Action Model for Robotic
             Manipulation</h4>
@@ -279,7 +284,8 @@
 
       <article class="pub">
         <div class="pub-year">2026</div>
-        <div class="pub-thumb pub-thumb--empty" aria-hidden="true">EventGS</div>
+        <img class="pub-thumb" src="assets/img/fig-eventgs.jpg" width="1500" height="718"
+             loading="lazy" alt="EventGS system diagram">
         <div class="pub-body">
           <h4 class="pub-title">EventGS: Event-based 3D Gaussian Splatting SLAM with
             Diffusion Model</h4>

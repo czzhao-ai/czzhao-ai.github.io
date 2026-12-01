@@ -570,15 +570,24 @@ main { display: block; }
   box-shadow: 0 0 0 1px var(--border);
 }
 
+/* The white backing above is for real figures; a placeholder reads as a gap,
+   not as a blank figure. */
 .pub-thumb--empty {
   display: flex;
   align-items: center;
   justify-content: center;
+  background: var(--bg-subtle);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   letter-spacing: -0.02em;
   color: var(--text-faint);
   box-shadow: inset 0 0 0 1px var(--border);
+}
+
+/* …and it has no photographic content to dim in dark mode. */
+:root[data-theme="dark"] .pub-thumb--empty { filter: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pub-thumb--empty { filter: none; }
 }
 
 .pub-body { min-width: 0; }
