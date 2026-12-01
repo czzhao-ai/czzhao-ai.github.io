@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Chengzhi Zhao</title>
+<meta name="description" content="Robots Chengzhi Zhao has built — a wheel-legged balancing robot for RoboMaster and an autonomous surface vehicle.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projects — Chengzhi Zhao">
+<meta property="og:description" content="Robots built, from wheel-legged balancing platforms to autonomous surface vehicles.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%231a1a18'/%3E%3Ctext%20x='16'%20y='22.5'%20font-family='-apple-system,sans-serif'%20font-size='15'%20font-weight='600'%20fill='%23fdfdfc'%20text-anchor='middle'%3Ecz%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "dark" || t === "light") { document.documentElement.setAttribute("data-theme", t); }
+  } catch (e) {}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <nav class="nav">
+    <a class="nav-brand" href="index.html">Chengzhi Zhao</a>
+    <div class="nav-links">
+      <a href="index.html#about">About</a>
+      <a href="index.html#selected">Selected</a>
+      <a href="index.html#publications">Publications</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="notes.html">Notes</a>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M21.4 12h-2.2M4.8 12H2.6M18.6 5.4l-1.6 1.6M7 17l-1.6 1.6M18.6 18.6L17 17M7 7L5.4 5.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8z"/></svg>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<main id="main">
+<div class="wrap">
+
+  <h1 class="page-title">Projects</h1>
+  <p class="page-intro">Robots that had to work on the day, in front of judges. This is
+    where the interest in state estimation and dynamics came from, before any of it
+    turned into papers.</p>
+
+  <section class="section section--flush">
+    <div class="entries">
+
+      <article class="entry">
+        <div class="entry-meta"><span class="venue">2023</span>RoboMaster</div>
+        <div class="entry-body">
+          <h3 class="entry-title">Wheel-legged balancing infantry robot</h3>
+          <div class="tags">
+            <span class="tag-strong">Platform lead</span>
+            <span class="sep">·</span>
+            <span class="tag-live">National First Prize</span>
+          </div>
+          <p class="entry-note">A two-wheeled, articulated-leg combat robot for the 22nd
+            RoboMaster Infantry Solo Challenge — it has to stay upright while driving,
+            firing and crossing uneven terrain. I owned the kinematic and dynamic
+            modelling of the platform and the control stack that kept it standing.</p>
+          <p class="entry-note">The controller ran on RT-Thread: multi-loop PID around
+            attitude, position and leg length, with a Kalman filter fusing IMU and encoder
+            data into the state estimate the balance loop depends on. Beyond staying
+            upright, it handled active ride-height adjustment and locomotion over rough
+            ground.</p>
+          <div class="tags mt-sm">
+            <span>RT-Thread</span><span class="sep">·</span>
+            <span>Kalman filter</span><span class="sep">·</span>
+            <span>Cascaded PID</span><span class="sep">·</span>
+            <span>Rigid-body dynamics</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="venue">Undergrad</span>Marine Vehicle</div>
+        <div class="entry-body">
+          <h3 class="entry-title">Autonomous surface vehicle</h3>
+          <div class="tags">
+            <span class="tag-strong">Electronics &amp; software lead</span>
+            <span class="sep">·</span>
+            <span class="tag-live">National First Prize</span>
+          </div>
+          <p class="entry-note">An autonomous cruising boat built on ROS and STM32 for the
+            13th National Marine Vehicle Design Competition. It mapped its environment with
+            Cartographer LiDAR SLAM and used the ROS Navigation Stack for path planning,
+            autonomous navigation and motion control.</p>
+          <p class="entry-note">My first time watching a full perceive–plan–act loop close
+            on real hardware, and my first lesson in how differently a map behaves on
+            water than in a simulator.</p>
+          <div class="tags mt-sm">
+            <span>ROS</span><span class="sep">·</span>
+            <span>STM32</span><span class="sep">·</span>
+            <span>Cartographer SLAM</span><span class="sep">·</span>
+            <span>Navigation Stack</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="quiet mt-xl">Research code and project pages live with the
+      papers over on <a href="index.html#publications">Publications</a>.</p>
+  </section>
+
+</div>
+</main>
+
+<div class="wrap">
+  <footer class="footer">
+    <span>Chengzhi Zhao · Shenzhen</span>
+    <div class="footer-links">
+      <a href="mailto:2021210731@stu.hit.edu.cn">Email</a>
+      <a href="https://github.com/xyz1206" rel="me noopener">GitHub</a>
+    </div>
+  </footer>
+</div>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

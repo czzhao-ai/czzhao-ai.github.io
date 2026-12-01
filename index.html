@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chengzhi Zhao</title>
+<meta name="description" content="Chengzhi Zhao — master's student at Harbin Institute of Technology, Shenzhen. World models, embodied intelligence and robot learning.">
+<meta name="author" content="Chengzhi Zhao">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Chengzhi Zhao">
+<meta property="og:description" content="World models, embodied intelligence and robot learning. Master's student at Harbin Institute of Technology, Shenzhen.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%231a1a18'/%3E%3Ctext%20x='16'%20y='22.5'%20font-family='-apple-system,sans-serif'%20font-size='15'%20font-weight='600'%20fill='%23fdfdfc'%20text-anchor='middle'%3Ecz%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+  /* Set the theme before first paint so the page never flashes. */
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "dark" || t === "light") { document.documentElement.setAttribute("data-theme", t); }
+  } catch (e) {}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ===== NAV ============================================================= -->
+<div class="wrap">
+  <nav class="nav">
+    <a class="nav-brand" href="index.html">Chengzhi Zhao</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#selected">Selected</a>
+      <a href="#publications">Publications</a>
+      <a href="projects.html">Projects</a>
+      <a href="notes.html">Notes</a>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M21.4 12h-2.2M4.8 12H2.6M18.6 5.4l-1.6 1.6M7 17l-1.6 1.6M18.6 18.6L17 17M7 7L5.4 5.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8z"/></svg>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<main id="main">
+
+<!-- ======================================================================= -->
+<!-- PART 1 — ABOUT                                                          -->
+<!-- ======================================================================= -->
+<div class="wrap">
+  <header class="hero" id="about">
+    <div class="about-grid">
+
+      <div class="about-main">
+        <h1>Chengzhi Zhao<span class="name-cn">赵成志</span></h1>
+
+        <p class="lede">I work on <strong>world models for embodied intelligence</strong> —
+          what a robot has to be able to predict about its surroundings before it can act
+          well in them.</p>
+
+        <p>I'm a master's student in the School of Intelligence Science and Engineering at
+          <strong>Harbin Institute of Technology, Shenzhen</strong>. Most recently I've been
+          an algorithm intern at <strong>RoboScience</strong>, in the multimodal
+          foundation-model group, working on large-scale video and world-model pretraining.</p>
+
+        <p>I came to this from the hardware side. Most of my undergraduate years went into
+          robots that had to physically stand up: a wheel-legged balancing robot for
+          RoboMaster, an autonomous surface vehicle that had to map and navigate on its own.
+          A machine that falls over doesn't care how elegant the model is, and that is a
+          useful thing to learn early — how much of control turns out to be a question of
+          how well you estimate the state of the world.</p>
+
+        <p>That's still the question I work on, a few layers up. My research sits where
+          generative models meet robot control: representing a scene as 3D Gaussians instead
+          of pixels, predicting future <em>representations</em> instead of reconstructing
+          future frames, and training single models that both imagine what happens next and
+          decide what to do about it.</p>
+
+        <p>Before the master's I studied Automation at <strong>HIT Weihai</strong>
+          (2021–2025, GPA 92.68, ranked 9 / 104), where I led the wheel-legged platform for
+          our RoboMaster team and the electronics and software for an autonomous surface
+          vehicle — both national first prizes. I hold the National Scholarship for
+          Undergraduates (top 2%).</p>
+      </div>
+
+      <aside class="about-side">
+        <img class="about-portrait" src="assets/img/avatar.jpg" width="560" height="560"
+             alt="Portrait of Chengzhi Zhao" fetchpriority="high">
+        <div class="about-contact">
+          <span class="label">Email</span>
+          <a href="mailto:2021210731@stu.hit.edu.cn">2021210731@stu.hit.edu.cn</a>
+          <span class="label">Elsewhere</span>
+          <a href="https://github.com/xyz1206" rel="me noopener">GitHub ↗</a>
+          <span class="label">Based in</span>
+          Shenzhen, China
+          <span class="label">Interests</span>
+          Embodied intelligence · World models · Machine learning
+        </div>
+      </aside>
+
+    </div>
+  </header>
+</div>
+
+<!-- ======================================================================= -->
+<!-- PART 2 — SELECTED PUBLICATIONS                                          -->
+<!-- ======================================================================= -->
+<div class="band band--tint" id="selected">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Selected Publications</h2>
+      <p>Three pieces of work that best describe what I actually do — predicting
+        representations rather than pixels, unifying imagination and control in 3D, and
+        making mapping survive the conditions that break ordinary cameras.</p>
+    </div>
+
+    <!-- 01 — MotionRep -->
+    <article class="featured" id="motionrep">
+      <figure class="featured-figure">
+        <img src="assets/img/fig-motionrep.jpg" width="1500" height="518" loading="lazy"
+             alt="MotionRep architecture: RGB frames encoded by DINO, compressed by a DINO-VAE into latents, fed with object points and flow into a joint diffusion transformer that generates future DINO features and 3D flow.">
+        <figcaption>MotionRep / joint diffusion over DINO latents and 3D flow</figcaption>
+      </figure>
+      <div class="featured-body">
+        <div class="kicker"><span class="num">01</span><span class="rule"></span>Visual representation world model</div>
+        <h3 class="featured-title">MotionRep</h3>
+        <p class="featured-sub">Motion beyond pixels</p>
+        <p>Existing world models predict inside pixel-reconstruction VAE spaces that carry
+          little motion-relevant semantics or geometry. MotionRep instead models future
+          visual state and object dynamics jointly in <strong>DINO representation
+          space</strong>, generating accurate, generalisable 3D object flow in
+          <strong>three denoising steps</strong>.</p>
+        <p>A unified multimodal diffusion transformer generates future DINO features and 3D
+          object flow together through joint attention and modality-independent noise
+          schedules, supporting both forward and inverse dynamics. A purpose-built DINO-VAE
+          compresses high-dimensional features in time and channels into a latent space
+          suited to diffusion. Built on Cosmos3-Nano-16B and pretrained on ~1M video clips
+          over 64 H100 GPUs; SOTA on WorldFlowBench and out-of-distribution scenes.</p>
+        <div class="featured-meta">
+          <span class="strong">First author</span><span class="sep">·</span>RoboScience<span class="sep">·</span>CVPR 2027 under review
+        </div>
+        <div class="pills">
+          <a class="pill" href="https://arxiv.org/abs/2611.34644" rel="noopener">arXiv <span class="arrow">↗</span></a>
+          <a class="pill" href="https://motionrep.github.io/" rel="noopener">Project page <span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 — GSWAM -->
+    <article class="featured" id="gswam">
+      <figure class="featured-figure">
+        <img src="assets/img/fig-gswam.jpg" width="1500" height="570" loading="lazy"
+             alt="GSWAM pipeline: multi-view images become a 3DGS scene representation, encoded by GSVAE into a 3D-anchored latent space where a spatial diffusion transformer jointly predicts the future scene and the robot action.">
+        <figcaption>GSWAM / joint scene–action generation in 3D Gaussian space</figcaption>
+      </figure>
+      <div class="featured-body">
+        <div class="kicker"><span class="num">02</span><span class="rule"></span>3D world action model</div>
+        <h3 class="featured-title">GSWAM</h3>
+        <p class="featured-sub">Imagining and acting in one 3D space</p>
+        <p>2D world-action models struggle to represent three-dimensional physical dynamics
+          explicitly and stay geometrically consistent across views. GSWAM moves the problem
+          into <strong>3D Gaussian Splatting</strong>, modelling future scene dynamics and
+          robot actions jointly in one 3D space.</p>
+        <p>GSVAE — a 3DGS VAE for manipulation scenes — learns compact, geometrically
+          consistent 3D anchored latents under a cross-view correspondence constraint. Scene
+          and action are aligned on shared 3D anchor points, and a 3D-anchor-based spatial
+          transformer with decoupled flow timesteps supports both joint scene–action
+          generation and action-conditioned world modelling in one framework. Evaluated on
+          LIBERO, RLBench and real robot tasks.</p>
+        <div class="featured-meta">
+          <span class="strong">First author</span><span class="sep">·</span>CoRL 2026
+        </div>
+        <div class="pills">
+          <a class="pill" href="https://xyz1206.github.io/GSWAM" rel="noopener">Project page <span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 — EventGS -->
+    <article class="featured featured--nofig" id="eventgs">
+      <div class="featured-body">
+        <div class="kicker"><span class="num">03</span><span class="rule"></span>Event-based 3DGS SLAM</div>
+        <h3 class="featured-title">EventGS</h3>
+        <p class="featured-sub">Mapping where ordinary cameras fail</p>
+        <p>Frame-camera 3DGS-SLAM degrades under high dynamic range and fast motion, while
+          existing event-based methods have lacked a stable online 3DGS pipeline. EventGS
+          restores event-stream images with a <strong>diffusion model</strong> and supervises
+          along two paths — rendering and log-brightness-change consistency — with
+          progressive optimisation.</p>
+        <p>The result is the first near-real-time 3DGS-SLAM system driven by a
+          <strong>monocular event camera alone</strong>, with stable pose tracking and 3D
+          reconstruction in conditions that defeat conventional cameras.</p>
+        <div class="featured-meta">
+          <span class="strong">First author</span><span class="sep">·</span>IROS 2026
+        </div>
+        <div class="pills">
+          <a class="pill" href="https://ieeexplore.ieee.org/abstract/document/11776374" rel="noopener">IEEE Xplore <span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- PART 3 — ALL PUBLICATIONS                                               -->
+<!-- ======================================================================= -->
+<div class="band" id="publications">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>All Publications</h2>
+      <p>Mostly world models, 3D representations and the place where the two meet robot
+        manipulation.</p>
+    </div>
+
+    <h3 class="section-label">Under review</h3>
+    <div class="publist">
+
+      <article class="pub">
+        <div class="pub-year">2027</div>
+        <img class="pub-thumb" src="assets/img/fig-motionrep.jpg" width="1500" height="518"
+             loading="lazy" alt="MotionRep architecture diagram">
+        <div class="pub-body">
+          <h4 class="pub-title">Motion Beyond Pixels: Learning Future Visual Representations
+            for Object-Centric Dynamics</h4>
+          <div class="pub-venue">CVPR 2027<span class="sep">·</span><span class="status">Under review</span><span class="sep">·</span>First author</div>
+        </div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/2611.34644" rel="noopener">arXiv ↗</a>
+          <a href="https://motionrep.github.io/" rel="noopener">Project ↗</a>
+        </div>
+      </article>
+
+      <article class="pub">
+        <div class="pub-year">2027</div>
+        <img class="pub-thumb" src="assets/img/fig-gensight.jpg" width="1200" height="554"
+             loading="lazy" alt="GenSight teaser figure">
+        <div class="pub-body">
+          <h4 class="pub-title">GenSight: Unified Video Generation and 4D Perception for
+            Embodied World Modeling</h4>
+          <div class="pub-venue">CVPR 2027<span class="sep">·</span><span class="status">Under review</span><span class="sep">·</span>Co-author</div>
+        </div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/2610.39232" rel="noopener">arXiv ↗</a>
+          <a href="https://gensight-rbs.github.io/" rel="noopener">Project ↗</a>
+          <a href="https://github.com/roboscience-ai/gensight" rel="noopener">Code ↗</a>
+        </div>
+      </article>
+
+      <article class="pub">
+        <div class="pub-year">2027</div>
+        <div class="pub-thumb pub-thumb--empty" aria-hidden="true">G2P-WAM</div>
+        <div class="pub-body">
+          <h4 class="pub-title">G2P-WAM: From Geometry Distillation to Preference Alignment
+            for World-Action Models</h4>
+          <div class="pub-venue">ICLR 2027<span class="sep">·</span><span class="status">Under review</span><span class="sep">·</span>Co-first author</div>
+        </div>
+        <div class="pub-links"></div>
+      </article>
+
+    </div>
+
+    <h3 class="section-label section-label--spaced">Peer-reviewed</h3>
+    <div class="publist">
+
+      <article class="pub">
+        <div class="pub-year">2026</div>
+        <img class="pub-thumb" src="assets/img/fig-gswam.jpg" width="1500" height="570"
+             loading="lazy" alt="GSWAM pipeline diagram">
+        <div class="pub-body">
+          <h4 class="pub-title">GSWAM: A Unified Gaussian World Action Model for Robotic
+            Manipulation</h4>
+          <div class="pub-venue">CoRL 2026<span class="sep">·</span>First author</div>
+        </div>
+        <div class="pub-links">
+          <a href="https://xyz1206.github.io/GSWAM" rel="noopener">Project ↗</a>
+        </div>
+      </article>
+
+      <article class="pub">
+        <div class="pub-year">2026</div>
+        <div class="pub-thumb pub-thumb--empty" aria-hidden="true">EventGS</div>
+        <div class="pub-body">
+          <h4 class="pub-title">EventGS: Event-based 3D Gaussian Splatting SLAM with
+            Diffusion Model</h4>
+          <div class="pub-venue">IROS 2026<span class="sep">·</span>First author</div>
+        </div>
+        <div class="pub-links">
+          <a href="https://ieeexplore.ieee.org/abstract/document/11776374" rel="noopener">IEEE ↗</a>
+        </div>
+      </article>
+
+      <article class="pub">
+        <div class="pub-year">2026</div>
+        <div class="pub-thumb pub-thumb--empty" aria-hidden="true">ORD-WM</div>
+        <div class="pub-body">
+          <h4 class="pub-title">ORD-WM: Learning Object-Centric Rigid Dynamics for 3D World
+            Modeling in Robotic Manipulation</h4>
+          <div class="pub-venue">CoRL 2026<span class="sep">·</span>Co-author</div>
+        </div>
+        <div class="pub-links"></div>
+      </article>
+
+      <article class="pub">
+        <div class="pub-year">2026</div>
+        <div class="pub-thumb pub-thumb--empty" aria-hidden="true">W2A</div>
+        <div class="pub-body">
+          <h4 class="pub-title">W2A: Distilling World Priors into Action Models for
+            Real-Time Robotic Control</h4>
+          <div class="pub-venue">CoRL 2026<span class="sep">·</span>Co-author</div>
+        </div>
+        <div class="pub-links"></div>
+      </article>
+
+      <article class="pub">
+        <div class="pub-year">2026</div>
+        <div class="pub-thumb pub-thumb--empty" aria-hidden="true">DynActiveGS</div>
+        <div class="pub-body">
+          <h4 class="pub-title">DynActiveGS: Active Gaussian Splatting for Dynamic Scene
+            Reconstruction</h4>
+          <div class="pub-venue">ACM MM 2026<span class="sep">·</span>Co-author</div>
+        </div>
+        <div class="pub-links"></div>
+      </article>
+
+    </div>
+
+    <div class="publist-foot">
+      <span>8 publications · 3 first-author · 1 co-first-author</span>
+      <a href="projects.html">Robotics projects →</a>
+    </div>
+
+  </div>
+</div>
+
+</main>
+
+<!-- ===== FOOTER ========================================================== -->
+<div class="wrap">
+  <footer class="footer">
+    <span>Chengzhi Zhao · Shenzhen</span>
+    <div class="footer-links">
+      <a href="mailto:2021210731@stu.hit.edu.cn">Email</a>
+      <a href="https://github.com/xyz1206" rel="me noopener">GitHub</a>
+      <a href="#main">Back to top ↑</a>
+    </div>
+  </footer>
+</div>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
