@@ -74,6 +74,7 @@
           <span class="label">Email</span>
           <a href="mailto:2021210731@stu.hit.edu.cn">2021210731@stu.hit.edu.cn</a>
           <span class="label">Elsewhere</span>
+          <a href="https://scholar.google.com/citations?user=KCs2zwgAAAAJ&amp;hl=en" rel="me noopener">Google Scholar ↗</a>
           <a href="https://github.com/xyz1206" rel="me noopener">GitHub ↗</a>
           <span class="label">Based in</span>
           Shenzhen, China
@@ -87,7 +88,7 @@
 <!-- ======================================================================= -->
 <!-- 2 — PUBLICATIONS  (Selected ⇄ All, one section)                         -->
 <!-- ======================================================================= -->
-<div class="band band--tint" id="publications">
+<div class="band" id="publications">
   <div class="wrap">
 
     <div class="section-head section-head--row">
@@ -112,7 +113,7 @@
 
       <article class="featured" id="motionrep">
         <figure class="featured-figure">
-          <img src="assets/img/fig-motionrep.jpg" width="1500" height="518" loading="lazy"
+          <img src="assets/img/fig-motionrep.jpg" width="1500" height="530" loading="lazy"
                alt="MotionRep architecture: RGB frames encoded by DINO, compressed by a DINO-VAE into latents, fed with object points and flow into a joint diffusion transformer that generates future DINO features and 3D flow.">
           <figcaption>MotionRep / joint diffusion over DINO latents and 3D flow</figcaption>
         </figure>
@@ -135,7 +136,7 @@
 
       <article class="featured" id="gensight">
         <figure class="featured-figure">
-          <img src="assets/img/fig-gensight.jpg" width="1200" height="554" loading="lazy"
+          <img src="assets/img/fig-gensight.jpg" width="1500" height="714" loading="lazy"
                alt="GenSight teaser: one model generating future RGB video alongside depth, segmentation and flow, and estimating the same structured information from observed video.">
           <figcaption>GenSight / seeing and imagining as one</figcaption>
         </figure>
@@ -172,6 +173,7 @@
             <span class="strong">First Author</span><span class="sep">·</span>CoRL 2026
           </div>
           <div class="pills">
+            <a class="pill" href="https://arxiv.org/abs/2612.01342" rel="noopener">arXiv <span class="arrow">↗</span></a>
             <a class="pill" href="https://xyz1206.github.io/GSWAM/" rel="noopener">Project Page <span class="arrow">↗</span></a>
           </div>
         </div>
@@ -206,12 +208,13 @@
       <div class="publist">
 
         <article class="pub">
-          <img class="pub-thumb" src="assets/img/fig-motionrep.jpg" width="1500" height="518"
+          <img class="pub-thumb" src="assets/img/fig-motionrep.jpg" width="1500" height="530"
                loading="lazy" alt="MotionRep architecture diagram">
           <div class="pub-body">
             <h4 class="pub-title">Motion Beyond Pixels: Learning Future Visual
               Representations for Object-Centric Dynamics</h4>
-            <div class="pub-venue">CVPR 2027<span class="sep">·</span><span class="status">Under Review</span><span class="sep">·</span>First Author</div>
+            <p class="pub-authors"><span class="me">Chengzhi Zhao</span><sup>*</sup>, Juelin Li<sup>*</sup>, Zhennan Wang, Sheng Wang, Zhuoman Liu, Yuhao Lu, Jiongxu Chen, Haitang Feng, Yanjie Li, Lin Shao</p>
+            <div class="pub-venue">CVPR 2027<span class="sep">·</span><span class="status">Under Review</span></div>
           </div>
           <div class="pub-links">
             <a href="https://arxiv.org/abs/2611.34644" rel="noopener">arXiv ↗</a>
@@ -220,12 +223,13 @@
         </article>
 
         <article class="pub">
-          <img class="pub-thumb" src="assets/img/fig-gensight.jpg" width="1200" height="554"
+          <img class="pub-thumb" src="assets/img/fig-gensight.jpg" width="1500" height="714"
                loading="lazy" alt="GenSight teaser figure">
           <div class="pub-body">
             <h4 class="pub-title">GenSight: Unified Video Generation and 4D Perception for
               Embodied World Modeling</h4>
-            <div class="pub-venue">CVPR 2027<span class="sep">·</span><span class="status">Under Review</span><span class="sep">·</span>Co-author</div>
+            <p class="pub-authors">Haitang Feng<sup>*</sup>, Zhuoman Liu<sup>*</sup>, Zhennan Wang, Sheng Wang, Juelin Li, <span class="me">Chengzhi Zhao</span>, Hexiang Wei, Lin Shao</p>
+            <div class="pub-venue">CVPR 2027<span class="sep">·</span><span class="status">Under Review</span></div>
           </div>
           <div class="pub-links">
             <a href="https://arxiv.org/abs/2610.39232" rel="noopener">arXiv ↗</a>
@@ -239,9 +243,11 @@
           <div class="pub-body">
             <h4 class="pub-title">GSWAM: A Unified Gaussian World Action Model for Robotic
               Manipulation</h4>
-            <div class="pub-venue">CoRL 2026<span class="sep">·</span>First Author</div>
+            <p class="pub-authors"><span class="me">Chengzhi Zhao</span><sup>*</sup>, Hongbo Duan<sup>*</sup>, Yueyang Weng, Xiaopeng Zhang, Yongjin Mu, Bin Qian, Yanjie Li</p>
+            <div class="pub-venue">CoRL 2026</div>
           </div>
           <div class="pub-links">
+            <a href="https://arxiv.org/abs/2612.01342" rel="noopener">arXiv ↗</a>
             <a href="https://xyz1206.github.io/GSWAM/" rel="noopener">Project Page ↗</a>
           </div>
         </article>
@@ -252,7 +258,8 @@
           <div class="pub-body">
             <h4 class="pub-title">EventGS: Event-based 3D Gaussian Splatting SLAM with
               Diffusion Model</h4>
-            <div class="pub-venue">IROS 2026<span class="sep">·</span>First Author</div>
+            <p class="pub-authors"><span class="me">Chengzhi Zhao</span><sup>*</sup>, Hongbo Duan<sup>*</sup>, Ruixiang Wang, Yanjie Li, Fangming Liu, Xueqian Wang</p>
+            <div class="pub-venue">IROS 2026</div>
           </div>
           <div class="pub-links">
             <a href="https://ieeexplore.ieee.org/abstract/document/11776374" rel="noopener">Paper ↗</a>
@@ -260,7 +267,8 @@
         </article>
 
         <article class="pub">
-          <div class="pub-thumb pub-thumb--empty" aria-hidden="true">G2P-WAM</div>
+          <img class="pub-thumb" src="assets/img/fig-g2pwam.jpg" width="1500" height="838"
+               loading="lazy" alt="G2P-WAM pipeline figure">
           <div class="pub-body">
             <h4 class="pub-title">G2P-WAM: From Geometry Distillation to Preference
               Alignment for World-Action Models</h4>
@@ -275,7 +283,8 @@
           <div class="pub-body">
             <h4 class="pub-title">ORD-WM: Learning Object-Centric Rigid Dynamics for 3D
               World Modeling in Robotic Manipulation</h4>
-            <div class="pub-venue">CoRL 2026<span class="sep">·</span>Co-author</div>
+            <p class="pub-authors">Yueyang Weng, Xiaopeng Zhang, Yuxi Ou, Yongjin Mu, <span class="me">Chengzhi Zhao</span>, Yanjie Li</p>
+            <div class="pub-venue">CoRL 2026</div>
           </div>
           <div class="pub-links">
             <a href="https://arxiv.org/abs/2610.23156" rel="noopener">arXiv ↗</a>
@@ -289,7 +298,8 @@
           <div class="pub-body">
             <h4 class="pub-title">W2A: Distilling World Priors into Action Models for
               Real-Time Robotic Control</h4>
-            <div class="pub-venue">CoRL 2026<span class="sep">·</span>Co-author</div>
+            <p class="pub-authors">Xiaopeng Zhang, Yongjin Mu, Yueyang Weng, <span class="me">Chengzhi Zhao</span>, Yanjie Li</p>
+            <div class="pub-venue">CoRL 2026</div>
           </div>
           <div class="pub-links">
             <a href="https://arxiv.org/abs/2611.02600" rel="noopener">arXiv ↗</a>
@@ -298,18 +308,21 @@
         </article>
 
         <article class="pub">
-          <img class="pub-thumb" src="assets/img/fig-dynactivegs.jpg" width="1500" height="690"
+          <img class="pub-thumb" src="assets/img/fig-dynactivegs.jpg" width="1344" height="618"
                loading="lazy" alt="DynActiveGS teaser figure">
           <div class="pub-body">
             <h4 class="pub-title">DynActiveGS: Active Gaussian Splatting for Dynamic Scene
               Reconstruction</h4>
-            <div class="pub-venue">ACM MM 2026<span class="sep">·</span>Co-author</div>
+            <p class="pub-authors">Hongbo Duan, Pengting Luo, <span class="me">Chengzhi Zhao</span>, Yuanhao Chiang, Fangming Liu, Xueqian Wang</p>
+            <div class="pub-venue">ACM MM 2026</div>
           </div>
           <div class="pub-links">
             <a href="https://arxiv.org/abs/2608.01178" rel="noopener">arXiv ↗</a>
             <a href="https://doi.org/10.1145/3767308.3835011" rel="noopener">Paper ↗</a>
           </div>
         </article>
+
+        <p class="publist-note"><sup>*</sup> Equal contribution.</p>
 
       </div>
     </section>
@@ -328,7 +341,10 @@
 
     <div class="rows">
       <div class="row">
-        <div class="row-key">2026</div>
+        <div class="row-key">
+          <img class="org-logo" src="assets/img/logo-roboscience.png"
+               width="439" height="77" loading="lazy" alt="RoboScience">
+        </div>
         <div class="row-val">RoboScience — Research Intern
           <span class="sub">July 2026 – December 2026</span></div>
       </div>
@@ -345,11 +361,20 @@
       <h2>Honors &amp; Awards</h2>
     </div>
 
-    <ul class="now-list">
-      <li>National Scholarship (Top 2%)</li>
-      <li>National First Prize, RoboMaster 2023
-        <a class="inline-more" href="projects.html">— the robot ↗</a></li>
-    </ul>
+    <div class="rows">
+      <div class="row">
+        <div class="row-key"></div>
+        <div class="row-val">National Scholarship
+          <span class="sub">Top 2%</span></div>
+      </div>
+      <div class="row">
+        <div class="row-key">
+          <img class="org-logo" src="assets/img/logo-robomaster.png"
+               width="1046" height="308" loading="lazy" alt="RoboMaster">
+        </div>
+        <div class="row-val">National First Prize, RoboMaster 2023</div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -361,9 +386,8 @@
     <span>Chengzhi Zhao · Shenzhen</span>
     <div class="footer-links">
       <a href="mailto:2021210731@stu.hit.edu.cn">Email</a>
+      <a href="https://scholar.google.com/citations?user=KCs2zwgAAAAJ&amp;hl=en" rel="me noopener">Scholar</a>
       <a href="https://github.com/xyz1206" rel="me noopener">GitHub</a>
-      <a href="projects.html">Projects</a>
-      <a href="notes.html">Notes</a>
       <a href="#main">Back to top ↑</a>
     </div>
   </footer>

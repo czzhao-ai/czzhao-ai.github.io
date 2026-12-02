@@ -25,7 +25,7 @@
 
   --measure: 44rem;   /* prose column — readable line length, independent of page width */
   --page:    72rem;   /* wide page container */
-  --rail:    7rem;    /* left meta rail on wide screens */
+  --rail:    8.75rem; /* left meta rail on wide screens — sized to the logos */
 
   --step: 1.5rem;
   --radius: 4px;
@@ -118,13 +118,10 @@ a:focus-visible {
 }
 
 /* Links that should read as navigation, not as prose links */
-.plain,
 .nav a,
-.footer a,
-.avatar-link {
+.footer a {
   text-decoration: none;
 }
-.plain:hover { text-decoration: underline; text-decoration-color: var(--accent); }
 
 /* --- Layout --------------------------------------------------------------- */
 .skip-link {
@@ -151,8 +148,6 @@ a:focus-visible {
 }
 
 main { display: block; }
-
-.prose { max-width: var(--measure); }
 
 /* --- Header / nav --------------------------------------------------------- */
 .nav {
@@ -221,38 +216,6 @@ main { display: block; }
   .hero { padding-top: 5rem; }
 }
 
-/* Stacked on narrow screens so the name keeps the same left edge as the prose. */
-.hero-head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 1.75rem;
-}
-
-@media (min-width: 34rem) {
-  .hero-head {
-    flex-direction: row;
-    align-items: center;
-    gap: 1.25rem;
-  }
-}
-
-.avatar {
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: 50% 18%;
-  flex: none;
-  background: var(--bg-subtle);
-  box-shadow: 0 0 0 1px var(--border);
-}
-
-@media (min-width: 40rem) {
-  .avatar { width: 80px; height: 80px; }
-}
-
 .hero h1 {
   font-size: 1.6rem;
   margin-bottom: 0.2rem;
@@ -268,12 +231,6 @@ main { display: block; }
   font-size: 0.72em;
   margin-left: 0.5rem;
   letter-spacing: 0.02em;
-}
-
-.hero-role {
-  color: var(--text-muted);
-  font-size: 0.9375rem;
-  line-height: 1.5;
 }
 
 /* --- About: prose left, portrait + aside right ---------------------------- */
@@ -314,7 +271,13 @@ main { display: block; }
   max-width: 15rem;
 }
 
-.about-contact a { color: var(--text); }
+/* One link per line. `fit-content` keeps the hit area on the text instead of
+   stretching it across the empty rest of the column. */
+.about-contact a {
+  color: var(--text);
+  display: block;
+  width: fit-content;
+}
 .about-contact .label {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
@@ -341,21 +304,13 @@ main { display: block; }
 }
 
 /* --- Sections ------------------------------------------------------------- */
-.section {
-  padding: 3rem 0 0;
-}
-
-/* A full-bleed band that separates the three parts of the page. */
+/* A full-bleed band that separates the parts of the page. */
 .band {
   border-top: 1px solid var(--border);
   margin-top: 4.5rem;
   padding-top: 0.5rem;
 }
-.band--tint { background: var(--bg-subtle); padding-bottom: 3.5rem; }
-
-/* The tint already separates the two bands; a rule and a white gap on top of
-   that reads as a seam. */
-.band--tint + .band { margin-top: 0; border-top: 0; }
+.band:last-of-type { padding-bottom: 1rem; }
 
 .section-head {
   padding: 3.5rem 0 2rem;
@@ -538,13 +493,6 @@ main { display: block; }
   .featured-title { font-size: 1.75rem; }
 }
 
-.featured-sub {
-  color: var(--accent);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  margin-bottom: 1rem;
-}
-
 .featured-body p {
   font-size: 0.9375rem;
   line-height: 1.7;
@@ -613,12 +561,6 @@ main { display: block; }
   }
 }
 
-.pub-year {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-faint);
-}
-
 .pub-thumb {
   width: 100%;
   max-width: 11rem;
@@ -662,10 +604,24 @@ main { display: block; }
 .pub-authors {
   font-size: 0.8125rem;
   color: var(--text-faint);
-  line-height: 1.55;
-  margin: 0 0 0.2rem;
+  line-height: 1.6;
+  margin: 0 0 0.3rem;
 }
 .pub-authors .me { color: var(--text); font-weight: 600; }
+.pub-authors sup {
+  font-size: 0.75em;
+  line-height: 0;
+  vertical-align: super;
+  color: var(--text-faint);
+}
+
+/* Footnote under the list, explaining the marks above. */
+.publist-note {
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  margin: 1.25rem 0 0;
+}
+.publist-note sup { vertical-align: super; font-size: 0.85em; line-height: 0; }
 
 .pub-venue {
   font-family: var(--font-mono);
@@ -678,15 +634,44 @@ main { display: block; }
 
 .featured-meta .status { color: var(--accent); }
 
-/* A quiet link that rides along at the end of a list item. */
-.inline-more {
-  font-size: 0.85em;
-  color: var(--text-faint);
-  text-decoration: none;
-  margin-left: 0.3rem;
-  white-space: nowrap;
+/* --- Organisation wordmarks ----------------------------------------------
+   Both logos are opaque white-on-black. Rather than ship two cut-outs, blend
+   them into whatever the page background is: inverted-then-multiplied on
+   light (white box drops out, letters go black), screened on dark (black box
+   drops out, letters stay white). */
+.org-logo {
+  width: auto;
+  max-width: 8rem;
+  max-height: 1.875rem; /* cap height too — the two wordmarks have very
+                           different aspect ratios and width alone makes the
+                           squarer one read as much heavier */
+  height: auto;
+  display: block;
+  filter: invert(1);
+  mix-blend-mode: multiply;
 }
-.inline-more:hover { color: var(--accent); }
+
+@media (min-width: 46rem) {
+  .org-logo { margin-left: auto; margin-right: 0; }   /* rail is right-aligned out here */
+}
+
+:root[data-theme="dark"] .org-logo {
+  filter: none;
+  mix-blend-mode: screen;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .org-logo {
+    filter: none;
+    mix-blend-mode: screen;
+  }
+}
+
+/* The rail holds a logo now, so it needs to line up with the text beside it. */
+.row-key:has(.org-logo) { padding-top: 0.15rem; }
+
+.row-val .sub a { color: var(--text-muted); text-decoration-color: var(--border-strong); }
+.row-val .sub a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
 .pub-links {
   display: flex;
@@ -707,19 +692,6 @@ main { display: block; }
   .pub-links { justify-content: flex-end; }
 }
 
-.publist-foot {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.5rem;
-  justify-content: space-between;
-  align-items: baseline;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-faint);
-}
-
 .section-label {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
@@ -734,114 +706,7 @@ main { display: block; }
 
 .section-label--spaced { margin-top: 3rem; }
 
-.page-title {
-  font-size: 1.75rem;
-  padding-top: 3.5rem;
-  margin-bottom: 0.65rem;
-}
-
-.page-intro {
-  color: var(--text-muted);
-  font-size: 0.9375rem;
-  max-width: var(--measure);
-  margin-bottom: 2.5rem;
-}
-
-/* --- Entry list (publications, roles, projects) --------------------------- */
-.entries { display: block; }
-
-.entry {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.3rem 1.5rem;
-  padding: 1.5rem 0;
-  border-top: 1px solid var(--border);
-}
-
-.entry:first-child { border-top: 0; padding-top: 0; }
-
-@media (min-width: 46rem) {
-  .entry {
-    grid-template-columns: var(--rail) 1fr;
-  }
-  .entry-meta { grid-column: 1; text-align: right; padding-top: 0.28rem; }
-  .entry-body { grid-column: 2; }
-}
-
-.entry-meta {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.55;
-  color: var(--text-faint);
-  letter-spacing: -0.01em;
-}
-
-.entry-meta .venue {
-  display: block;
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-.entry-body { max-width: var(--measure); }
-
-.entry-title {
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.45;
-  margin-bottom: 0.3rem;
-}
-
-.entry-title .key {
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 0.86em;
-  letter-spacing: -0.02em;
-  margin-right: 0.15em;
-}
-
-.entry-note {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  line-height: 1.65;
-  margin: 0.35rem 0 0;
-}
-
-/* Role / status chips — text only, no boxes */
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.01em;
-  color: var(--text-faint);
-  margin-top: 0.1rem;
-}
-
-.tags .sep { color: var(--border-strong); }
-.tag-strong { color: var(--text-muted); font-weight: 500; }
-.tag-live { color: var(--accent); }
-
-/* Link row under an entry */
-.entry-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.9rem;
-  margin-top: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-}
-
-.entry-links a {
-  color: var(--text-muted);
-  text-decoration: none;
-  border-bottom: 1px solid var(--border-strong);
-  padding-bottom: 1px;
-}
-.entry-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-
-/* --- Simple two-column fact rows (education, now, elsewhere) -------------- */
+/* --- Simple two-column fact rows (experience, honors) --------------------- */
 .rows { display: block; max-width: var(--measure); }
 
 .row {
@@ -867,85 +732,6 @@ main { display: block; }
 
 .row-val { font-size: 0.9375rem; line-height: 1.6; }
 .row-val .sub { display: block; color: var(--text-muted); font-size: 0.875rem; }
-
-/* --- Now list ------------------------------------------------------------- */
-.now-list { max-width: var(--measure); }
-
-.now-list li {
-  position: relative;
-  padding-left: 1.1rem;
-  margin-bottom: 0.7rem;
-  font-size: 0.9375rem;
-  line-height: 1.65;
-}
-
-.now-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.68em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--border-strong);
-}
-
-.now-list li.is-live::before { background: var(--accent); }
-
-/* --- Inline skills list --------------------------------------------------- */
-.skill-group {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.2rem 1.5rem;
-  margin: 0;
-  padding: 0.8rem 0;
-  border-top: 1px solid var(--border);
-  max-width: var(--measure);
-}
-.skill-group:first-of-type { border-top: 0; padding-top: 0; }
-
-@media (min-width: 46rem) {
-  .skill-group { grid-template-columns: var(--rail) 1fr; }
-  .skill-group > dt { text-align: right; padding-top: 0.22rem; }
-}
-
-.skill-group dt {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-faint);
-}
-
-.skill-group dd {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.7;
-  color: var(--text-muted);
-}
-
-/* --- Callout / empty state ------------------------------------------------ */
-.quiet {
-  color: var(--text-muted);
-  font-size: 0.9375rem;
-  max-width: var(--measure);
-}
-
-.more-link {
-  display: inline-block;
-  margin-top: 1.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  text-decoration: none;
-  border-bottom: 1px solid var(--border-strong);
-  padding-bottom: 1px;
-}
-.more-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
-
-/* --- A few spacing utilities, so pages carry no inline styles ------------- */
-.section--flush { padding-top: 0; }
-.mt-sm { margin-top: 0.7rem; }
-.mt-lg { margin-top: 2rem; }
-.mt-xl { margin-top: 2.5rem; }
 
 /* --- Footer --------------------------------------------------------------- */
 .footer {
