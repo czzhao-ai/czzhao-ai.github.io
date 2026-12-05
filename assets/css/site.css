@@ -653,13 +653,13 @@ main { display: block; }
 }
 
 .scholarship-icon {
-  width: 2.5rem;
+  width: 3rem;
   mix-blend-mode: multiply;
 }
 
 @media (min-width: 46rem) {
   .org-logo,
-  .scholarship-icon { margin-left: auto; margin-right: 0; }
+  .scholarship-icon { margin-inline: auto; }
 }
 
 :root[data-theme="dark"] .org-logo {
@@ -737,6 +737,10 @@ main { display: block; }
 @media (min-width: 46rem) {
   .row { grid-template-columns: var(--rail) 1fr; }
   .row > .row-key { text-align: right; padding-top: 0.2rem; }
+  .row > .row-key:has(.scholarship-icon) {
+    align-self: center;
+    padding-top: 0;
+  }
 }
 
 .row-key {
