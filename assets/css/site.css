@@ -243,8 +243,8 @@ main { display: block; }
 
 @media (min-width: 56rem) {
   .about-grid {
-    grid-template-columns: minmax(0, 1fr) 17rem;
-    gap: 4rem;
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    gap: 2.5rem;
   }
 }
 
@@ -252,7 +252,7 @@ main { display: block; }
 
 .about-portrait {
   width: 100%;
-  max-width: 15rem;
+  max-width: 10rem;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   object-position: 50% 15%;
@@ -262,13 +262,13 @@ main { display: block; }
 }
 
 .about-contact {
-  margin-top: 1.1rem;
-  padding-top: 1.1rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
   border-top: 1px solid var(--border);
   font-size: 0.8125rem;
   line-height: 1.75;
   color: var(--text-muted);
-  max-width: 15rem;
+  max-width: 12rem;
 }
 
 /* One link per line. `fit-content` keeps the hit area on the text instead of
@@ -397,8 +397,7 @@ main { display: block; }
 .featured {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem 3rem;
-  align-items: start;
+  gap: 1.5rem;
   padding: 2.75rem 0;
   border-top: 1px solid var(--border);
 }
@@ -408,7 +407,8 @@ main { display: block; }
 @media (min-width: 56rem) {
   .featured {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: 3.25rem;
+    align-items: center;
+    gap: 2.5rem;
     padding: 3.5rem 0;
   }
   /* Alternate sides so a run of entries doesn't read as a template.
@@ -485,8 +485,9 @@ main { display: block; }
 
 .featured-title {
   font-size: 1.5rem;
+  line-height: 1.25;
   letter-spacing: -0.028em;
-  margin-bottom: 0.3rem;
+  margin: 0 0 0.5rem;
 }
 
 @media (min-width: 40rem) {
@@ -495,7 +496,7 @@ main { display: block; }
 
 .featured-body p {
   font-size: 0.9375rem;
-  line-height: 1.7;
+  margin: 0;
   color: var(--text-muted);
 }
 
@@ -505,7 +506,7 @@ main { display: block; }
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--text-faint);
-  margin: 1.1rem 0 0.9rem;
+  margin: 0.85rem 0 0.75rem;
 }
 .featured-meta .sep { margin: 0 0.45rem; color: var(--border-strong); }
 .featured-meta .strong { color: var(--text-muted); }
@@ -651,8 +652,14 @@ main { display: block; }
   mix-blend-mode: multiply;
 }
 
+.scholarship-icon {
+  width: 2.5rem;
+  mix-blend-mode: multiply;
+}
+
 @media (min-width: 46rem) {
-  .org-logo { margin-left: auto; margin-right: 0; }   /* rail is right-aligned out here */
+  .org-logo,
+  .scholarship-icon { margin-left: auto; margin-right: 0; }
 }
 
 :root[data-theme="dark"] .org-logo {
@@ -660,9 +667,18 @@ main { display: block; }
   mix-blend-mode: screen;
 }
 
+:root[data-theme="dark"] .scholarship-icon {
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .org-logo {
     filter: none;
+    mix-blend-mode: screen;
+  }
+  :root:not([data-theme="light"]) .scholarship-icon {
+    filter: invert(1);
     mix-blend-mode: screen;
   }
 }
